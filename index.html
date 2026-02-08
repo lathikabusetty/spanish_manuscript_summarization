@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>mT5 Summarizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 2rem;
+    }
+    label {
+      font-weight: bold;
+    }
+    #fullSummary {
+      white-space: pre-wrap;
+      background: #f4f4f4;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body>
+ 
+
+    <h2>Upload Manuscript PDF</h2>
+
+    <label>Select PDF:</label>
+    <input type="file" id="fileInput" />
+    <br><br>
+
+    <label>Enter Page Number to Extract:</label>
+    <input type="number" id="pageInput" min="1" />
+    <br><br>
+
+    <button type="button" onclick="extractText()">Extract Text</button>
+
+    <h3>Extracted Text:</h3>
+    <textarea id="extractedText" rows="20" cols="100" style="overflow: auto;" readonly></textarea>
+
+    <br><br>
+
+    <h2>Summarize Text</h2>
+    <textarea id="summaryInput" rows="6" cols="100"  placeholder="Paste extracted text here..."></textarea>
+    <br>
+    <button type="button" onclick="summarizeText()">Summarize</button>
+
+    <h3>Summary:</h3>
+    <p id="summaryOutput"></p>
+
+  
+
+    <script src="script.js" defer></script>
+</body>
+</html>
